@@ -1,0 +1,287 @@
+{
+	"info": {
+		"_postman_id": "1411d04e-ef8f-4094-9d7a-d694bdabe377",
+		"name": "KYC API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46578095",
+		"_collection_link": "https://shubhamshukla-9054853.postman.co/workspace/Shubham-Shukla's-Workspace~7a0b6a37-20e4-4374-81d0-c16e810e77f7/collection/46578095-1411d04e-ef8f-4094-9d7a-d694bdabe377?action=share&source=collection_link&creator=46578095"
+	},
+	"item": [
+		{
+			"name": "Submit Kyc Documents in Multipart Format",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "customerId",
+							"value": "CUST202500001",
+							"type": "text"
+						},
+						{
+							"key": "documentType1",
+							"value": "AADHAR",
+							"type": "text"
+						},
+						{
+							"key": "documentType2",
+							"value": "PAN",
+							"type": "text"
+						},
+						{
+							"key": "documentType3",
+							"value": "PHOTO",
+							"type": "text"
+						},
+						{
+							"key": "documentNumber",
+							"value": "123456789999",
+							"type": "text"
+						},
+						{
+							"key": "panImage",
+							"type": "file",
+							"src": "postman-cloud:///1f068484-8be2-4400-a7f5-31ea5a3102b0"
+						},
+						{
+							"key": "personalImage",
+							"type": "file",
+							"src": "postman-cloud:///1f067300-ed8d-4d70-a556-60c5fd895771"
+						},
+						{
+							"key": "aadharImage",
+							"type": "file",
+							"src": "postman-cloud:///1f068aaa-09a4-4840-ae56-b900ea7cdfde"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8083/kyc/submit",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"submit"
+					],
+					"query": [
+						{
+							"key": "documentNumber",
+							"value": "1234-5678-9999",
+							"disabled": true
+						},
+						{
+							"key": "documentType",
+							"value": "Aadhar",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Admin Login For JWT Token",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"admin123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8083/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "To View Documents of Customer Uploaded",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"pm.visualizer.set(`\r",
+							"    <style>\r",
+							"      img { max-width: 300px; border: 1px solid #ddd; margin: 10px; }\r",
+							"      h3 { margin-bottom: 0; }\r",
+							"    </style>\r",
+							"    <h2>KYC Document Images</h2>\r",
+							"    <h3>Aadhar Image</h3>\r",
+							"    <img src=\"data:image/jpeg;base64,{{aadhar}}\" />\r",
+							"    <h3>PAN Image</h3>\r",
+							"    <img src=\"data:image/jpeg;base64,{{pan}}\" />\r",
+							"    <h3>Personal Image</h3>\r",
+							"    <img src=\"data:image/jpeg;base64,{{personal}}\" />\r",
+							"`, {\r",
+							"    aadhar: jsonData.aadharImageBase64,\r",
+							"    pan: jsonData.panImageBase64,\r",
+							"    personal: jsonData.personalImageBase64\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/kyc/customer/CUST202500001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"customer",
+						"CUST202500001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "JWT Token usage for verification",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJBRE1JTiIsImV4cCI6MTc1NDMzNDEwMiwiaWF0IjoxNzU0Mjk4MTAyfQ.s8MMt3Ftc-2dXzXZ_Bv0ZffBEDkNMHxmF_T299FMAno",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/kyc/verify/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"verify",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "To get All Kyc Verification/Declined",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/kyc/all",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"all"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Personal Image Download",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/kyc/1/personal/download",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"1",
+						"personal",
+						"download"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pan Image Download",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/kyc/1/pan/download",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"1",
+						"pan",
+						"download"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Aadhar Download",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/kyc/1/aadhar/download",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"1",
+						"aadhar",
+						"download"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

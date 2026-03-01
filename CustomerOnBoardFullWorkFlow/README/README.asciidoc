@@ -1,0 +1,79 @@
+= Customer Onboarding and KYC Verification System
+
+== Overview
+
+This project is a microservices-based banking application that allows customers to register, complete KYC verification, and have their account automatically created upon successful verification. Admins can review and approve or decline customer KYC documents.
+
+== Workflow
+
+1. *Customer Registers*
+2. Endpoint: `POST /customer/register` (Port 8082)
+3. Sample Payload:
+`` ` ``json
+{
+       "fullName": "Shubham Shukla",
+       "email": "ss144021@gmail.com",
+       "phone": "7972271100",
+       "dob": "2002-08-19",
+       "address": "15/222,Indira Nagar Lucknow",
+       "pan": "ABCDE1234F",
+       "aadhar": "133456788909"
+}
+`` ` ``
+4. *OTP Verification*
+5. Endpoint: `GET /customer/verify-otp?customerId=CUST202500001&amp;otp=872976`
+6. *KYC Document Upload*
+7. Endpoint: `POST /kyc/submit` (Port 8083)
+8. Multipart Data:
+
+* customerId
+* documentType1 (AADHAR)
+* documentType2 (PAN)
+* documentType3 (PHOTO)
+* panImage (File)
+* personalImage (File)
+* aadharImage (File)
+9. *Admin Login*
+10. Endpoint: `POST /auth/login`
+11. Sample Payload:
+`` ` ``json
+{
+       "username": "admin",
+       "password": "admin123"
+}
+`` ` ``
+12. Retrieve Bearer Token from response.
+13. *Admin Reviews Documents*
+14. Approve: `PUT /kyc/verify/{kycId}`
+15. Decline: `PUT /kyc/decline/{kycId}`
+16. *Account Auto-Creation*
+17. Automatically created with:
+
+* Balance: 0.0
+* Type: Savings
+* Status: Active
+18. *Customer Notification*
+19. Customer receives verification email after approval.
+
+== API Gateway
+
+All services are accessible via the API Gateway at port `9090`.
+
+== Services and Ports
+
+* *Customer Service*: 8082
+* *KYC Service*: 8083
+* *Account Service*: 8081
+* *API Gateway*: 9090
+
+== Example Sequence of API Calls
+
+1. Register Customer → `POST /customer/register`
+2. Verify OTP → `GET /customer/verify-otp`
+3. Upload KYC → `POST /kyc/submit`
+4. Admin Login → `POST /auth/login`
+5. Review KYC → `PUT /kyc/verify/{id}`
+6. Get Customer Info → `GET /customer/{id}`
+
+*Note:* Use the API Gateway URL `http://localhost:9090` for consolidated access in production.
+

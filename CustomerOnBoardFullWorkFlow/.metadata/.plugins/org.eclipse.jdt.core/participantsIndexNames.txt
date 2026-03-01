@@ -1,0 +1,7 @@
+INDEX VERSION 1.134
+C:\CustomerOnBoardFullWorkFlow\CustomerOnBoardFullWorkFlow\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3597405233.index
+\customer-service\src\main\java
+C:\CustomerOnBoardFullWorkFlow\CustomerOnBoardFullWorkFlow\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3721265981.index
+\ui-service\src\main\java
+C:\CustomerOnBoardFullWorkFlow\CustomerOnBoardFullWorkFlow\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2069097639.index
+\ui-service\src\main\java

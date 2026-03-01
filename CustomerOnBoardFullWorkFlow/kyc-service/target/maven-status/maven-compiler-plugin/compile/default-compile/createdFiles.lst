@@ -1,0 +1,11 @@
+com\banking\kycservice\security\JwtFilter.class
+com\banking\kycservice\service\KycService.class
+com\banking\kycservice\service\EmailService.class
+com\banking\kycservice\security\JwtUtil.class
+com\banking\kycservice\controller\KycController.class
+com\banking\kycservice\KycserviceApplication.class
+com\banking\kycservice\security\SecurityConfig.class
+com\banking\kycservice\config\AppConfig.class
+com\banking\kycservice\controller\AuthController.class
+com\banking\kycservice\repository\KycRepository.class
+com\banking\kycservice\model\Kyc.class

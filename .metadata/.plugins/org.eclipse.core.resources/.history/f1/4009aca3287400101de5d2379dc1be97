@@ -1,0 +1,122 @@
+package com.banking.customerservice.controller;
+
+import com.banking.customerservice.model.Customer;
+
+import com.banking.customerservice.service.CustomerService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.validation.Valid;
+
+@RestController
+@RequestMapping("/customer")
+@Tag(name = "Customer Controller", description = "APIs for customer registration and verification")
+public class CustomerController {
+
+    @Autowired
+    private CustomerService customerService;
+
+    @Operation(
+        summary = "Register a new customer",
+        description = "Validates and registers a customer, then sends an OTP to their email.",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Customer registered and OTP sent"),
+            @ApiResponse(responseCode = "400", description = "Validation failed or duplicate data")
+        }
+    )
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@Valid @RequestBody Customer customer) {
+    	if (customer.getFullName() == null || customer.getFullName().trim().isEmpty()) {
+    	    return ResponseEntity.badRequest().body("Full Name cannot be null or blank");
+    	}
+
+
+        if (customer.getPhone().length() != 10) {
+            return ResponseEntity.badRequest().body("Phone must be 10 digits.");
+        }
+
+        if (customer.getAadhar().length() != 12) {
+            return ResponseEntity.badRequest().body("Aadhar must be 12 digits.");
+        }
+
+        if (customer.getPan().length() != 10) {
+            return ResponseEntity.badRequest().body("Pan must be of 10 digits.");
+        }
+
+        if (customer.getEmail() == null || !customer.getEmail().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            return ResponseEntity.badRequest().body("Invalid email format/Email Section Cannot be empty.");
+        }
+
+        int age = Period.between(customer.getDob(), LocalDate.now()).getYears();
+        if (age < 18) {
+            return ResponseEntity.badRequest().body("Customer must be at least 18 years old.");
+        }
+
+        if (customerService.existsByEmail(customer.getEmail())) {
+            return ResponseEntity.badRequest().body("Email is already registered.");
+        }
+
+        if (customerService.existsByAadhaar(customer.getAadhar())) {
+            return ResponseEntity.badRequest().body("Aadhar is already registered.");
+        }
+
+        Customer saved = customerService.registerCustomer(customer);
+        return ResponseEntity.ok("OTP sent to email. Customer registered with ID: " + saved.getCustomerId());
+    }
+
+    @Operation(
+        summary = "Verify OTP for a registered customer",
+        description = "Checks the OTP sent to email against stored OTP for verification.",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Customer verified successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid OTP or customer not found")
+        }
+    )
+    @PostMapping("/verify-otp")
+    public ResponseEntity<?> verifyOtp(
+            @Parameter(description = "Customer ID received during registration") @RequestParam String customerId,
+            @Parameter(description = "OTP received via email") @RequestParam String otp) {
+
+        boolean verified = customerService.verifyCustomerOtp(customerId, otp);
+        if (verified) {
+            return ResponseEntity.ok("Customer verified successfully.");
+        } else {
+            return ResponseEntity.badRequest().body("Invalid OTP or customer not found.");
+        }
+    }
+
+    @Operation(
+        summary = "Get customer by ID",
+        description = "Retrieves customer information using customer ID.",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Customer details found"),
+            @ApiResponse(responseCode = "404", description = "Customer not found")
+        }
+    )
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getCustomer(@Parameter(description = "Customer ID") @PathVariable String id) {
+        Customer customer = customerService.getCustomerById(id);
+        return customer != null ? ResponseEntity.ok(customer) : ResponseEntity.notFound().build();
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidationExceptions(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getBindingResult().getFieldErrors().forEach(error -> {
+            errors.put(error.getField(), error.getDefaultMessage());
+        });
+        return ResponseEntity.badRequest().body(errors);
+    }
+}

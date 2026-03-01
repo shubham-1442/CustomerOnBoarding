@@ -1,0 +1,11 @@
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\config\AppConfig.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\model\Kyc.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\service\KycService.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\repository\KycRepository.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\security\JwtFilter.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\controller\AuthController.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\KycserviceApplication.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\service\EmailService.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\security\JwtUtil.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\security\SecurityConfig.java
+C:\testing\kyc-service\src\main\java\com\banking\kycservice\controller\KycController.java

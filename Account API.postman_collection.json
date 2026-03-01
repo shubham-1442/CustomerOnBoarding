@@ -1,0 +1,68 @@
+{
+	"info": {
+		"_postman_id": "2e14dfe4-6d2e-4ea1-b230-84f2bbf103cb",
+		"name": "Account API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46578095",
+		"_collection_link": "https://shubhamshukla-9054853.postman.co/workspace/Shubham-Shukla's-Workspace~7a0b6a37-20e4-4374-81d0-c16e810e77f7/collection/46578095-2e14dfe4-6d2e-4ea1-b230-84f2bbf103cb?action=share&source=collection_link&creator=46578095"
+	},
+	"item": [
+		{
+			"name": "Account Details of Customer",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/account/customer/CUST202500001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"account",
+						"customer",
+						"CUST202500001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Account Balance",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/account/updateBalance/1?newBalance=5000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"account",
+						"updateBalance",
+						"1"
+					],
+					"query": [
+						{
+							"key": "newBalance",
+							"value": "5000"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

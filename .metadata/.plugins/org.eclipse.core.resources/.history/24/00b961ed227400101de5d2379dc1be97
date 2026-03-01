@@ -1,0 +1,41 @@
+# ====================
+# Application Info
+# ====================
+server.port=8083
+spring.application.name=kyc-service
+
+# ====================
+# Oracle DB Configuration
+# ====================
+spring.datasource.url=jdbc:oracle:thin:@localhost:1521/FREE
+spring.datasource.username=SYSTEM
+spring.datasource.password=Abhishek1
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+
+# ====================
+# Hibernate / JPA Settings
+# ====================
+spring.jpa.hibernate.ddl-auto=create
+spring.jpa.show-sql=true
+
+# ====================
+# SMTP (Gmail) Configuration
+# ====================
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=ss144021@gmail.com
+spring.mail.password=adrlsutgppfkreva
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+
+springdoc.swagger-ui.path=/swagger-ui.html
+
+# :white_check_mark: Increase max file size to 5MB per file
+spring.servlet.multipart.max-file-size=5MB
+# :white_check_mark: Increase total request size to 15MB
+spring.servlet.multipart.max-request-size=15MB

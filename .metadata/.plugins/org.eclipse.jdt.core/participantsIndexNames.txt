@@ -1,0 +1,5 @@
+INDEX VERSION 1.134
+C:\grp-4\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3721265981.index
+\ui-service\src\main\java
+C:\grp-4\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3597405233.index
+\customer-service\src\main\java

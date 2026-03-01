@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move &apos;README.md&apos; to &apos;README&apos;" description="Move &apos;README.md&apos; to &apos;README&apos;" destination="/README" element1="/ui-service/README.md" flags="7" id="org.eclipse.ltk.core.refactoring.move.resources" resources="1" stamp="1754740832211" updateReferences="true"/>
+</session>

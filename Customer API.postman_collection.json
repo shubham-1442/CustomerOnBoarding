@@ -1,0 +1,124 @@
+{
+	"info": {
+		"_postman_id": "0641d980-7894-4274-8d45-7d1b54954757",
+		"name": "Customer API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46578095",
+		"_collection_link": "https://shubhamshukla-9054853.postman.co/workspace/Shubham-Shukla's-Workspace~7a0b6a37-20e4-4374-81d0-c16e810e77f7/collection/46578095-0641d980-7894-4274-8d45-7d1b54954757?action=share&source=collection_link&creator=46578095"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"fullName\": \"Shubham Shukla\",\r\n  \"email\": \"ss144021@gmail.com\",\r\n  \"phone\": \"7972271100\",\r\n  \"dob\": \"2002-08-19\",\r\n  \"address\":\"15/222,Indira Nagar Lucknow\",\r\n  \"pan\": \"ABCDE1234F\",\r\n  \"aadhar\": \"133456788909\"\r\n  \r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8082/customer/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"customer",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "OTP-Verification",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/customer/verify-otp?customerId=CUST202500001&otp=325453",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"customer",
+						"verify-otp"
+					],
+					"query": [
+						{
+							"key": "customerId",
+							"value": "CUST202500001"
+						},
+						{
+							"key": "otp",
+							"value": "325453"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Customer Details",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/customer/CUST202500001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"customer",
+						"CUST202500001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Customer details after Verification",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "file",
+					"file": {}
+				},
+				"url": {
+					"raw": "http://localhost:8083/kyc/customer/CUST202500001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"kyc",
+						"customer",
+						"CUST202500001"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
